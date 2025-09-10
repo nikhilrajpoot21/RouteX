@@ -1,6 +1,15 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link,useNavigate } from "react-router-dom";
 
 export default function HomePage() {
+
+  const navigate = useNavigate();
+  const [settingBar,setSettingBar] = useState(false);
+
+  const handleLogout = ()=>{
+    navigate('/home');
+  }
+
   return (
 
 <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white flex flex-col">
@@ -11,7 +20,25 @@ export default function HomePage() {
     </h1>
     <nav className="flex items-center space-x-6">
       <Link to="/rides" className="hover:text-cyan-400">Your Rides</Link>
-      <Link to="/settings" className="hover:text-cyan-400">Settings</Link>
+      
+        <div className="relative">
+          <button
+            onClick={() => setSettingBar(!settingBar)}
+            className="hover:text-cyan-400 focus:outline-none"
+          >
+            Settings
+          </button>
+
+          {settingBar && (
+            <div className="absolute right-0 mt-2 w-48 bg-gray-800 border border-gray-700 rounded-md shadow-lg z-20">
+              <Link to="/profile" className="block px-4 py-2 hover:bg-gray-700">Profile</Link>
+              <Link to="/privacy & security" className="block px-4 py-2 hover:bg-gray-700">privacy & security</Link>
+              <Link to="/about" className="block px-4 py-2 hover:bg-gray-700">about</Link>
+              <Link to="/contactUs" className="block px-4 py-2 hover:bg-gray-700">contact Us</Link>
+              <button onClick={handleLogout} className="block w-full py-2 hover:bg-gray-700 text-red-400">Logout</button>
+            </div>
+          )}
+        </div>
       <img
         src="/profile.jpg"
         alt="Profile"

@@ -1,17 +1,25 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate  } from "react-router-dom";
 import { Mail, Lock } from "lucide-react";
+import api from "../utils/api";
 
 export default function LoginPage() {
   const [form, setForm] = useState({ email: "", password: "" });
-
+  const navigate = useNavigate();
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Login:", form);
-  };
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  try {
+    const res = await api.post('/auth/user/login', form);
+    console.log("Login:", res.data);
+    setForm({email:"",password:""})
+    navigate('/home');
+  } catch (error) {
+    console.error("Login failed:", error.response?.data || error.message);
+  }
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white p-6">
@@ -59,7 +67,7 @@ export default function LoginPage() {
 
         <p className="text-sm text-gray-400 text-center">
           Don’t have an account?{" "}
-          <Link to="/signup" className="text-cyan-400 hover:underline">
+          <Link to="/signUp" className="text-cyan-400 hover:underline">
             Sign Up
           </Link>
         </p>

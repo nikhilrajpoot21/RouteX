@@ -19,3 +19,19 @@ exports.signup = async (req,res) =>{
     }
     
 }
+exports.login = async (req,res) => {
+    try{
+        const {email,password} = req.body;
+        const user = await User.findOne({email});
+        if(!user){
+            return res.status(401).json({message:"User Not found"});
+        }
+        const isMatch = await bcrypt.compare(password,user.password);
+        if(!isMatch){
+            return res.status(401).json({message:"Wrong Password"})
+        }
+        return res.status(200).json({message:"credential Verified"})
+    }catch(error){
+        console.log('')
+    }
+}

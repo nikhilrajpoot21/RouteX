@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
+import 'leaflet/dist/leaflet.css';
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignUpPage";
 import LandingPage from './pages/landingPage';
